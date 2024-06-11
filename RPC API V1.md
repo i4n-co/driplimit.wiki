@@ -1,14 +1,50 @@
-Driplimit is configured
+Driplimit works with a JSON RPC API. All calls are made via HTTP using the POST method. 
+The API returns 200 OK or 204 CREATED on success.
+
+See [Errors](/#errors) section in case of failure.
 
 
 ## Keys
 
-### `POST /v1/keys.create` - Create a key
+### `POST /v1/keys.create`
+Create a key
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the key belongs to (required)
+
+
+* `expires_in` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The duration in milliseconds after which the key expires
+
+
+* `expires_at` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">timestamp</span> - The time at which the key expires (expires_at takes precedence over expires_in)
+
+
+* `ratelimit` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">object</span> - The rate limit configuration for the key (required)
+
+  * `limit` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The rate limit
+
+
+  * `refill_rate` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The rate at which the rate limit refills
+
+
+  * `refill_interval` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The interval at which the rate limit refills
+
+
+
+
 <details>
-<summary> cURL example </summary>
+<summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -H "Content-Type: application/json" \
+$ curl -X POST
+       -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
         {
@@ -24,61 +60,49 @@ $ curl -H "Content-Type: application/json" \
 ```
 
 ```json
-// 200 OK
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
   "token": "demo_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "created_at": "2024-06-11T10:57:18.16029505+02:00",
+  "created_at": "2024-06-11T15:25:57.841587815Z",
   "ratelimit": {
     "state": {
       "remaining": 5,
-      "last_refilled": "2024-06-11T10:57:18.160295329+02:00"
+      "last_refilled": "2024-06-11T15:25:57.841588205Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T11:02:18.160295099+02:00"
+  "expires_at": "2024-06-11T15:30:57.841587875Z"
 }
 ```
 </details>
 
-#### Headers
+### `POST /v1/keys.check`
+Check a key
 
-* `Content-Type: application/json` - indicates the service to use json api
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
 * `Authorization: Bearer <token>`  - the service key token
 
-#### Parameters
+**Parameters**
 
 
-* `ksid` - string  (required)
+* `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the key belongs to (required)
 
 
-* `expires_in` - integer (in milliseconds) 
-
-
-* `expires_at` - timestamp 
-
-
-* `ratelimit` - object 
-
-
-  * `limit` - integer 
-
-  * `refill_rate` - integer 
-
-  * `refill_interval` - integer (in milliseconds) 
+* `token` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The token to check (required)
 
 
 
-
-### `POST /v1/keys.check` - Check a key
 <details>
-<summary> cURL example </summary>
+<summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -H "Content-Type: application/json" \
+$ curl -X POST
+       -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
         {
@@ -88,46 +112,54 @@ $ curl -H "Content-Type: application/json" \
 ```
 
 ```json
-// 200 OK
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-06-11T10:57:18.160298028+02:00",
+  "created_at": "2024-06-11T15:25:57.841591331Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-06-11T10:57:18.160298138+02:00"
+      "last_refilled": "2024-06-11T15:25:57.841591481Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T11:02:18.160298065+02:00"
+  "expires_at": "2024-06-11T15:30:57.841591391Z"
 }
 ```
 </details>
 
-#### Headers
+### `POST /v1/keys.list`
+List keys
 
-* `Content-Type: application/json` - indicates the service to use json api
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
 * `Authorization: Bearer <token>`  - the service key token
 
-#### Parameters
+**Parameters**
 
 
-* `ksid` - string  (required)
+* `list` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">object</span> - The list options
+
+  * `page` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The page number
 
 
-* `token` - string  (required)
+  * `limit` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The number of items per page
 
 
 
-### `POST /v1/keys.list` - List keys
+* `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the keys belong to (required)
+
+
+
 <details>
-<summary> cURL example </summary>
+<summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -H "Content-Type: application/json" \
+$ curl -X POST
+       -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
         {
@@ -140,7 +172,6 @@ $ curl -H "Content-Type: application/json" \
 ```
 
 ```json
-// 200 OK
 {
   "list": {
     "page": 1,
@@ -151,50 +182,50 @@ $ curl -H "Content-Type: application/json" \
     {
       "kid": "k_xyz",
       "ksid": "ks_abc",
-      "created_at": "2024-06-11T10:57:18.160299382+02:00",
+      "created_at": "2024-06-11T15:25:57.841592814Z",
       "ratelimit": {
         "state": {
           "remaining": 4,
-          "last_refilled": "2024-06-11T10:57:18.160299476+02:00"
+          "last_refilled": "2024-06-11T15:25:57.841592954Z"
         },
         "limit": 5,
         "refill_rate": 1,
         "refill_interval": 1000
       },
-      "expires_at": "2024-06-11T11:02:18.160299428+02:00"
+      "expires_at": "2024-06-11T15:30:57.841592874Z"
     }
   ]
 }
 ```
 </details>
 
-#### Headers
+### `POST /v1/keys.get`
+Get a key
 
-* `Content-Type: application/json` - indicates the service to use json api
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
 * `Authorization: Bearer <token>`  - the service key token
 
-#### Parameters
+**Parameters**
 
 
-* `list` - object 
+* `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the key belongs to (required)
 
 
-  * `page` - integer 
-
-  * `limit` - integer 
+* `kid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the key to get (kid takes precedence over token if both are provided)
 
 
-
-* `ksid` - string  (required)
+* `token` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The token of the key to get
 
 
 
-### `POST /v1/keys.get` - Get a key
 <details>
-<summary> cURL example </summary>
+<summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -H "Content-Type: application/json" \
+$ curl -X POST
+       -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
         {
@@ -205,40 +236,535 @@ $ curl -H "Content-Type: application/json" \
 ```
 
 ```json
-// 200 OK
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-06-11T10:57:18.160300592+02:00",
+  "created_at": "2024-06-11T15:25:57.841594146Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-06-11T10:57:18.160300759+02:00"
+      "last_refilled": "2024-06-11T15:25:57.841594277Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T11:02:18.16030071+02:00"
+  "expires_at": "2024-06-11T15:30:57.841594207Z"
 }
 ```
 </details>
 
-#### Headers
+### `POST /v1/keys.delete`
+Delete a key from a keyspace
 
-* `Content-Type: application/json` - indicates the service to use json api
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
 * `Authorization: Bearer <token>`  - the service key token
 
-#### Parameters
+**Parameters**
 
 
-* `ksid` - string The id of the keyspace to which the key belongs to (required)
+* `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the key belongs to (required)
 
 
-* `kid` - string The id of the key to get (kid takes precedence over token if both are provided)
-
-
-* `token` - string The token of the key to get
+* `kid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the key to delete (required)
 
 
 
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "ksid": "ks_abc",
+          "kid": "k_xyz"
+        }' https://demo.driplim.it/v1/keys.delete
+```
+
+```json
+null
+```
+</details>
+
+
+## Keyspaces
+
+### `POST /v1/keyspaces.get`
+Get keyspace by ID
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to get (required)
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "ksid": "ks_abc"
+        }' https://demo.driplim.it/v1/keyspaces.get
+```
+
+```json
+{
+  "ksid": "ks_abc",
+  "name": "demo.yourapi.com (env: production)",
+  "keys_prefix": "demo_",
+  "ratelimit": {
+    "limit": 100,
+    "refill_rate": 1,
+    "refill_interval": 1000
+  }
+}
+```
+</details>
+
+### `POST /v1/keyspaces.list`
+Get keyspace by ID
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `list` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">object</span> - The list options
+
+  * `page` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The page number
+
+
+  * `limit` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The number of items per page
+
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "list": {
+            "page": 1,
+            "limit": 10
+          }
+        }' https://demo.driplim.it/v1/keyspaces.list
+```
+
+```json
+{
+  "list": {
+    "page": 1,
+    "limit": 10,
+    "last_page": 1
+  },
+  "keyspaces": [
+    {
+      "ksid": "ks_abc",
+      "name": "demo.yourapi.com (env: production)",
+      "keys_prefix": "demo_",
+      "ratelimit": {
+        "limit": 100,
+        "refill_rate": 1,
+        "refill_interval": 1000
+      }
+    }
+  ]
+}
+```
+</details>
+
+### `POST /v1/keyspaces.create`
+Create a new keyspace
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `name` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The name of the keyspace (required)
+
+
+* `keys_prefix` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The prefix for the keys in the keyspace (required)
+
+
+* `ratelimit` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">object</span> - The default rate limit configuration for keys in the keyspace
+
+  * `limit` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The rate limit
+
+
+  * `refill_rate` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The rate at which the rate limit refills
+
+
+  * `refill_interval` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The interval at which the rate limit refills
+
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "name": "demo.yourapi.com (env: production)",
+          "keys_prefix": "demo_",
+          "ratelimit": {
+            "limit": 100,
+            "refill_rate": 1,
+            "refill_interval": 1000
+          }
+        }' https://demo.driplim.it/v1/keyspaces.create
+```
+
+```json
+{
+  "ksid": "ks_abc",
+  "name": "demo.yourapi.com (env: production)",
+  "keys_prefix": "demo_",
+  "ratelimit": {
+    "limit": 100,
+    "refill_rate": 1,
+    "refill_interval": 1000
+  }
+}
+```
+</details>
+
+### `POST /v1/keyspaces.delete`
+Delete a keyspace
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to delete (required)
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "ksid": "ks_abc"
+        }' https://demo.driplim.it/v1/keyspaces.delete
+```
+
+```json
+null
+```
+</details>
+
+
+## ServiceKeys
+
+### `POST /v1/serviceKeys.current`
+Get the current authenticated service key
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \ https://demo.driplim.it/v1/serviceKeys.current
+```
+
+```json
+{
+  "skid": "sk_uvw",
+  "description": "cli generated admin service key at 2024-06-11T15:25:57Z",
+  "admin": true,
+  "keyspaces_policies": {
+    "ks_abc": {
+      "read": true,
+      "write": true
+    }
+  },
+  "created_at": "2024-06-11T15:25:57.841619494Z"
+}
+```
+</details>
+
+### `POST /v1/serviceKeys.get`
+Get the service key by ID or by token
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `skid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the service key to get (skid takes precedence over token)
+
+
+* `token` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The token of the service key to get
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "skid": "sk_uvw",
+          "token": ""
+        }' https://demo.driplim.it/v1/serviceKeys.get
+```
+
+```json
+{
+  "skid": "sk_uvw",
+  "description": "cli generated admin service key at 2024-06-11T15:25:57Z",
+  "admin": true,
+  "keyspaces_policies": {
+    "ks_abc": {
+      "read": true,
+      "write": true
+    }
+  },
+  "created_at": "2024-06-11T15:25:57.841621367Z"
+}
+```
+</details>
+
+### `POST /v1/serviceKeys.list`
+List all service keys
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `list` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">object</span> - The list options
+
+  * `page` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The page number
+
+
+  * `limit` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">integer</span> - The number of items per page
+
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "list": {
+            "page": 1,
+            "limit": 10
+          }
+        }' https://demo.driplim.it/v1/serviceKeys.list
+```
+
+```json
+{
+  "list": {
+    "page": 1,
+    "limit": 10,
+    "last_page": 1
+  },
+  "service_keys": [
+    {
+      "skid": "sk_uvw",
+      "description": "cli generated admin service key at 2024-06-11T15:25:57Z",
+      "admin": true,
+      "keyspaces_policies": {
+        "ks_abc": {
+          "read": true,
+          "write": true
+        }
+      },
+      "created_at": "2024-06-11T15:25:57.84162252Z"
+    }
+  ]
+}
+```
+</details>
+
+### `POST /v1/serviceKeys.delete`
+Delete a service key
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `skid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the service key to delete (required)
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "skid": "sk_uvw"
+        }' https://demo.driplim.it/v1/serviceKeys.delete
+```
+
+```json
+null
+```
+</details>
+
+### `POST /v1/serviceKeys.create`
+Get the service key by ID or by token
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `description` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The description of the service key
+
+
+* `admin` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">bool</span> - The admin flag of the service key
+
+
+* `keyspaces_policies` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">map</span> - The keyspaces policies of the service key. Map keys are the keyspace ids and the values are the policies for the keyspace
+
+  * <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - keys of the map (required)
+
+    * `read` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">bool</span> - Read permission
+
+    * `write` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">bool</span> - Write permission
+
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "description": "api generated non admin service key",
+          "admin": false,
+          "keyspaces_policies": {
+            "ks_abc": {
+              "read": true,
+              "write": false
+            }
+          }
+        }' https://demo.driplim.it/v1/serviceKeys.create
+```
+
+```json
+{
+  "skid": "sk_uvw",
+  "description": "api generated non admin service key",
+  "admin": true,
+  "keyspaces_policies": {
+    "ks_abc": {
+      "read": true,
+      "write": false
+    }
+  },
+  "created_at": "2024-06-11T15:25:57.841624393Z"
+}
+```
+</details>
+
+
+
+## Errors
+
+If HTTP response code is greater than or equal to 400, the api returns a json object indicating the reason of the failure:
+
+```json
+{
+  "error": "the reason of the failure",
+  "invalid_fields": [
+    "field1",
+    "field2"
+  ]
+}
+```
+
+`invalid_fields` can also be integrated in the error response if one or more input parameters are invalids.
+
+### HTTP response code
+
+* `200` ok
+* `204` created
+* `400` invalid payload
+* `401` unauthorized
+* `403` cannot delete itself
+* `404` not found
+* `409` already exists
+* `419` key expired
+* `429` rate limit exceeded
