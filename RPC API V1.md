@@ -1,7 +1,7 @@
 Driplimit works with a JSON RPC API. All calls are made via HTTP using the POST method. 
 The API returns 200 OK or 204 CREATED on success.
 
-See [Errors](/#errors) section in case of failure.
+See [Errors](https://github.com/i4n-co/driplimit/wiki/RPC-API-V1#errors) section in case of failure.
 
 
 ## Keys
@@ -64,17 +64,17 @@ $ curl -X POST
   "kid": "k_xyz",
   "ksid": "ks_abc",
   "token": "demo_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "created_at": "2024-06-11T15:25:57.841587815Z",
+  "created_at": "2024-06-11T15:33:47.196797479Z",
   "ratelimit": {
     "state": {
       "remaining": 5,
-      "last_refilled": "2024-06-11T15:25:57.841588205Z"
+      "last_refilled": "2024-06-11T15:33:47.19679789Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T15:30:57.841587875Z"
+  "expires_at": "2024-06-11T15:38:47.196797559Z"
 }
 ```
 </details>
@@ -115,17 +115,17 @@ $ curl -X POST
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-06-11T15:25:57.841591331Z",
+  "created_at": "2024-06-11T15:33:47.196800905Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-06-11T15:25:57.841591481Z"
+      "last_refilled": "2024-06-11T15:33:47.196801046Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T15:30:57.841591391Z"
+  "expires_at": "2024-06-11T15:38:47.196800956Z"
 }
 ```
 </details>
@@ -182,17 +182,17 @@ $ curl -X POST
     {
       "kid": "k_xyz",
       "ksid": "ks_abc",
-      "created_at": "2024-06-11T15:25:57.841592814Z",
+      "created_at": "2024-06-11T15:33:47.19680342Z",
       "ratelimit": {
         "state": {
           "remaining": 4,
-          "last_refilled": "2024-06-11T15:25:57.841592954Z"
+          "last_refilled": "2024-06-11T15:33:47.19680357Z"
         },
         "limit": 5,
         "refill_rate": 1,
         "refill_interval": 1000
       },
-      "expires_at": "2024-06-11T15:30:57.841592874Z"
+      "expires_at": "2024-06-11T15:38:47.19680347Z"
     }
   ]
 }
@@ -239,17 +239,17 @@ $ curl -X POST
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-06-11T15:25:57.841594146Z",
+  "created_at": "2024-06-11T15:33:47.196804903Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-06-11T15:25:57.841594277Z"
+      "last_refilled": "2024-06-11T15:33:47.196805033Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T15:30:57.841594207Z"
+  "expires_at": "2024-06-11T15:38:47.196804963Z"
 }
 ```
 </details>
@@ -519,7 +519,7 @@ $ curl -X POST
 ```json
 {
   "skid": "sk_uvw",
-  "description": "cli generated admin service key at 2024-06-11T15:25:57Z",
+  "description": "cli generated admin service key at 2024-06-11T15:33:47Z",
   "admin": true,
   "keyspaces_policies": {
     "ks_abc": {
@@ -527,7 +527,7 @@ $ curl -X POST
       "write": true
     }
   },
-  "created_at": "2024-06-11T15:25:57.841619494Z"
+  "created_at": "2024-06-11T15:33:47.196832985Z"
 }
 ```
 </details>
@@ -567,7 +567,7 @@ $ curl -X POST
 ```json
 {
   "skid": "sk_uvw",
-  "description": "cli generated admin service key at 2024-06-11T15:25:57Z",
+  "description": "cli generated admin service key at 2024-06-11T15:33:47Z",
   "admin": true,
   "keyspaces_policies": {
     "ks_abc": {
@@ -575,7 +575,7 @@ $ curl -X POST
       "write": true
     }
   },
-  "created_at": "2024-06-11T15:25:57.841621367Z"
+  "created_at": "2024-06-11T15:33:47.196835029Z"
 }
 ```
 </details>
@@ -627,7 +627,7 @@ $ curl -X POST
   "service_keys": [
     {
       "skid": "sk_uvw",
-      "description": "cli generated admin service key at 2024-06-11T15:25:57Z",
+      "description": "cli generated admin service key at 2024-06-11T15:33:47Z",
       "admin": true,
       "keyspaces_policies": {
         "ks_abc": {
@@ -635,7 +635,7 @@ $ curl -X POST
           "write": true
         }
       },
-      "created_at": "2024-06-11T15:25:57.84162252Z"
+      "created_at": "2024-06-11T15:33:47.196836181Z"
     }
   ]
 }
@@ -734,7 +734,7 @@ $ curl -X POST
       "write": false
     }
   },
-  "created_at": "2024-06-11T15:25:57.841624393Z"
+  "created_at": "2024-06-11T15:33:47.196838105Z"
 }
 ```
 </details>
