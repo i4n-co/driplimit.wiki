@@ -64,17 +64,17 @@ $ curl -X POST
   "kid": "k_xyz",
   "ksid": "ks_abc",
   "token": "demo_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "created_at": "2024-06-11T16:16:15.295361848Z",
+  "created_at": "2024-07-02T05:37:10.349567523Z",
   "ratelimit": {
     "state": {
       "remaining": 5,
-      "last_refilled": "2024-06-11T16:16:15.295362239Z"
+      "last_refilled": "2024-07-02T05:37:10.349567894Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T16:21:15.295361908Z"
+  "expires_at": "2024-07-02T05:42:10.349567593Z"
 }
 ```
 </details>
@@ -115,17 +115,17 @@ $ curl -X POST
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-06-11T16:16:15.295365935Z",
+  "created_at": "2024-07-02T05:37:10.349570028Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-06-11T16:16:15.295366086Z"
+      "last_refilled": "2024-07-02T05:37:10.349570188Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T16:21:15.295365995Z"
+  "expires_at": "2024-07-02T05:42:10.349570108Z"
 }
 ```
 </details>
@@ -182,17 +182,17 @@ $ curl -X POST
     {
       "kid": "k_xyz",
       "ksid": "ks_abc",
-      "created_at": "2024-06-11T16:16:15.295367578Z",
+      "created_at": "2024-07-02T05:37:10.349572232Z",
       "ratelimit": {
         "state": {
           "remaining": 4,
-          "last_refilled": "2024-06-11T16:16:15.295367749Z"
+          "last_refilled": "2024-07-02T05:37:10.349572352Z"
         },
         "limit": 5,
         "refill_rate": 1,
         "refill_interval": 1000
       },
-      "expires_at": "2024-06-11T16:21:15.295367629Z"
+      "expires_at": "2024-07-02T05:42:10.349572282Z"
     }
   ]
 }
@@ -239,17 +239,17 @@ $ curl -X POST
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-06-11T16:16:15.295369091Z",
+  "created_at": "2024-07-02T05:37:10.349573554Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-06-11T16:16:15.295369221Z"
+      "last_refilled": "2024-07-02T05:37:10.349573685Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-06-11T16:21:15.295369152Z"
+  "expires_at": "2024-07-02T05:42:10.349573604Z"
 }
 ```
 </details>
@@ -519,7 +519,7 @@ $ curl -X POST
 ```json
 {
   "skid": "sk_uvw",
-  "description": "cli generated admin service key at 2024-06-11T16:16:15Z",
+  "description": "cli generated admin service key at 2024-07-02T05:37:10Z",
   "admin": true,
   "keyspaces_policies": {
     "ks_abc": {
@@ -527,7 +527,7 @@ $ curl -X POST
       "write": true
     }
   },
-  "created_at": "2024-06-11T16:16:15.295399889Z"
+  "created_at": "2024-07-02T05:37:10.349598551Z"
 }
 ```
 </details>
@@ -567,7 +567,7 @@ $ curl -X POST
 ```json
 {
   "skid": "sk_uvw",
-  "description": "cli generated admin service key at 2024-06-11T16:16:15Z",
+  "description": "cli generated admin service key at 2024-07-02T05:37:10Z",
   "admin": true,
   "keyspaces_policies": {
     "ks_abc": {
@@ -575,7 +575,7 @@ $ curl -X POST
       "write": true
     }
   },
-  "created_at": "2024-06-11T16:16:15.295401852Z"
+  "created_at": "2024-07-02T05:37:10.349600434Z"
 }
 ```
 </details>
@@ -627,7 +627,7 @@ $ curl -X POST
   "service_keys": [
     {
       "skid": "sk_uvw",
-      "description": "cli generated admin service key at 2024-06-11T16:16:15Z",
+      "description": "cli generated admin service key at 2024-07-02T05:37:10Z",
       "admin": true,
       "keyspaces_policies": {
         "ks_abc": {
@@ -635,7 +635,7 @@ $ curl -X POST
           "write": true
         }
       },
-      "created_at": "2024-06-11T16:16:15.295403055Z"
+      "created_at": "2024-07-02T05:37:10.349601677Z"
     }
   ]
 }
@@ -734,7 +734,7 @@ $ curl -X POST
       "write": false
     }
   },
-  "created_at": "2024-06-11T16:16:15.295404918Z"
+  "created_at": "2024-07-02T05:37:10.34960346Z"
 }
 ```
 </details>
