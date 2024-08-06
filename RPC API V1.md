@@ -43,7 +43,7 @@ Create a key
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -64,17 +64,17 @@ $ curl -X POST
   "kid": "k_xyz",
   "ksid": "ks_abc",
   "token": "demo_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "created_at": "2024-08-06T06:18:12.829092549Z",
+  "created_at": "2024-08-06T06:22:45.872082652Z",
   "ratelimit": {
     "state": {
       "remaining": 5,
-      "last_refilled": "2024-08-06T06:18:12.829092909Z"
+      "last_refilled": "2024-08-06T06:22:45.872083032Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-08-06T06:23:12.829092609Z"
+  "expires_at": "2024-08-06T06:27:45.872082712Z"
 }
 ```
 </details>
@@ -101,7 +101,7 @@ Check a key
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -115,17 +115,17 @@ $ curl -X POST
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-08-06T06:18:12.829095474Z",
+  "created_at": "2024-08-06T06:22:45.872085477Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-08-06T06:18:12.829095614Z"
+      "last_refilled": "2024-08-06T06:22:45.872085617Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-08-06T06:23:12.829095524Z"
+  "expires_at": "2024-08-06T06:27:45.872085537Z"
 }
 ```
 </details>
@@ -158,7 +158,7 @@ List keys
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -182,17 +182,17 @@ $ curl -X POST
     {
       "kid": "k_xyz",
       "ksid": "ks_abc",
-      "created_at": "2024-08-06T06:18:12.829096987Z",
+      "created_at": "2024-08-06T06:22:45.872086949Z",
       "ratelimit": {
         "state": {
           "remaining": 4,
-          "last_refilled": "2024-08-06T06:18:12.829097117Z"
+          "last_refilled": "2024-08-06T06:22:45.87208708Z"
         },
         "limit": 5,
         "refill_rate": 1,
         "refill_interval": 1000
       },
-      "expires_at": "2024-08-06T06:23:12.829097037Z"
+      "expires_at": "2024-08-06T06:27:45.872087Z"
     }
   ]
 }
@@ -224,7 +224,7 @@ Get a key
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -239,17 +239,17 @@ $ curl -X POST
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-08-06T06:18:12.8290985Z",
+  "created_at": "2024-08-06T06:22:45.872088402Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-08-06T06:18:12.82909863Z"
+      "last_refilled": "2024-08-06T06:22:45.872088542Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-08-06T06:23:12.82909855Z"
+  "expires_at": "2024-08-06T06:27:45.872088462Z"
 }
 ```
 </details>
@@ -276,7 +276,7 @@ Delete a key from a keyspace
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -313,7 +313,7 @@ Get keyspace by ID
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -361,7 +361,7 @@ Get keyspace by ID
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -430,7 +430,7 @@ Create a new keyspace
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -478,7 +478,7 @@ Delete a keyspace
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -511,7 +511,7 @@ Get the current authenticated service key
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \ https://demo.driplim.it/v1/serviceKeys.current
 ```
@@ -519,7 +519,7 @@ $ curl -X POST
 ```json
 {
   "skid": "sk_uvw",
-  "description": "cli generated admin service key at 2024-08-06T06:18:12Z",
+  "description": "cli generated admin service key at 2024-08-06T06:22:45Z",
   "admin": true,
   "keyspaces_policies": {
     "ks_abc": {
@@ -527,7 +527,7 @@ $ curl -X POST
       "write": true
     }
   },
-  "created_at": "2024-08-06T06:18:12.829124518Z"
+  "created_at": "2024-08-06T06:22:45.872122596Z"
 }
 ```
 </details>
@@ -554,7 +554,7 @@ Get the service key by ID or by token
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -567,7 +567,7 @@ $ curl -X POST
 ```json
 {
   "skid": "sk_uvw",
-  "description": "cli generated admin service key at 2024-08-06T06:18:12Z",
+  "description": "cli generated admin service key at 2024-08-06T06:22:45Z",
   "admin": true,
   "keyspaces_policies": {
     "ks_abc": {
@@ -575,7 +575,7 @@ $ curl -X POST
       "write": true
     }
   },
-  "created_at": "2024-08-06T06:18:12.829126642Z"
+  "created_at": "2024-08-06T06:22:45.87212483Z"
 }
 ```
 </details>
@@ -605,7 +605,7 @@ List all service keys
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -627,7 +627,7 @@ $ curl -X POST
   "service_keys": [
     {
       "skid": "sk_uvw",
-      "description": "cli generated admin service key at 2024-08-06T06:18:12Z",
+      "description": "cli generated admin service key at 2024-08-06T06:22:45Z",
       "admin": true,
       "keyspaces_policies": {
         "ks_abc": {
@@ -635,7 +635,7 @@ $ curl -X POST
           "write": true
         }
       },
-      "created_at": "2024-08-06T06:18:12.829127874Z"
+      "created_at": "2024-08-06T06:22:45.872126112Z"
     }
   ]
 }
@@ -661,7 +661,7 @@ Delete a service key
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -707,7 +707,7 @@ Get the service key by ID or by token
 <summary> <b>cURL example</b> </summary>
 
 ```bash
-$ curl -X POST
+$ curl -X POST \
        -H "Content-Type: application/json" \
        -H "Authorization: Bearer <token>" \
        --data '
@@ -734,7 +734,7 @@ $ curl -X POST
       "write": false
     }
   },
-  "created_at": "2024-08-06T06:18:12.829129828Z"
+  "created_at": "2024-08-06T06:22:45.872128016Z"
 }
 ```
 </details>
