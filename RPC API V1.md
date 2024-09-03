@@ -17,6 +17,9 @@ Create a key
 **Parameters**
 
 
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
+
+
 * `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the key belongs to (required)
 
 
@@ -64,17 +67,17 @@ $ curl -X POST \
   "kid": "k_xyz",
   "ksid": "ks_abc",
   "token": "demo_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "created_at": "2024-08-06T06:22:45.872082652Z",
+  "created_at": "2024-09-03T12:01:26.527841789Z",
   "ratelimit": {
     "state": {
       "remaining": 5,
-      "last_refilled": "2024-08-06T06:22:45.872083032Z"
+      "last_refilled": "2024-09-03T12:01:26.52784237Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-08-06T06:27:45.872082712Z"
+  "expires_at": "2024-09-03T12:06:26.527842059Z"
 }
 ```
 </details>
@@ -88,6 +91,9 @@ Check a key
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the key belongs to (required)
@@ -115,17 +121,17 @@ $ curl -X POST \
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-08-06T06:22:45.872085477Z",
+  "created_at": "2024-09-03T12:01:26.527844895Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-08-06T06:22:45.872085617Z"
+      "last_refilled": "2024-09-03T12:01:26.527845045Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-08-06T06:27:45.872085537Z"
+  "expires_at": "2024-09-03T12:06:26.527844955Z"
 }
 ```
 </details>
@@ -139,6 +145,9 @@ List keys
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `list` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">object</span> - The list options
@@ -182,17 +191,17 @@ $ curl -X POST \
     {
       "kid": "k_xyz",
       "ksid": "ks_abc",
-      "created_at": "2024-08-06T06:22:45.872086949Z",
+      "created_at": "2024-09-03T12:01:26.527846377Z",
       "ratelimit": {
         "state": {
           "remaining": 4,
-          "last_refilled": "2024-08-06T06:22:45.87208708Z"
+          "last_refilled": "2024-09-03T12:01:26.527846508Z"
         },
         "limit": 5,
         "refill_rate": 1,
         "refill_interval": 1000
       },
-      "expires_at": "2024-08-06T06:27:45.872087Z"
+      "expires_at": "2024-09-03T12:06:26.527846428Z"
     }
   ]
 }
@@ -208,6 +217,9 @@ Get a key
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the key belongs to (required)
@@ -239,17 +251,17 @@ $ curl -X POST \
 {
   "kid": "k_xyz",
   "ksid": "ks_abc",
-  "created_at": "2024-08-06T06:22:45.872088402Z",
+  "created_at": "2024-09-03T12:01:26.527847971Z",
   "ratelimit": {
     "state": {
       "remaining": 4,
-      "last_refilled": "2024-08-06T06:22:45.872088542Z"
+      "last_refilled": "2024-09-03T12:01:26.527848101Z"
     },
     "limit": 5,
     "refill_rate": 1,
     "refill_interval": 1000
   },
-  "expires_at": "2024-08-06T06:27:45.872088462Z"
+  "expires_at": "2024-09-03T12:06:26.52784802Z"
 }
 ```
 </details>
@@ -263,6 +275,9 @@ Delete a key from a keyspace
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to which the key belongs to (required)
@@ -305,6 +320,9 @@ Get keyspace by ID
 **Parameters**
 
 
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
+
+
 * `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to get (required)
 
 
@@ -345,6 +363,9 @@ Get keyspace by ID
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `list` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">object</span> - The list options
@@ -405,6 +426,9 @@ Create a new keyspace
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `name` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The name of the keyspace (required)
@@ -470,6 +494,9 @@ Delete a keyspace
 **Parameters**
 
 
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
+
+
 * `ksid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the keyspace to delete (required)
 
 
@@ -519,7 +546,7 @@ $ curl -X POST \
 ```json
 {
   "skid": "sk_uvw",
-  "description": "cli generated admin service key at 2024-08-06T06:22:45Z",
+  "description": "cli generated admin service key at 2024-09-03T12:01:26Z",
   "admin": true,
   "keyspaces_policies": {
     "ks_abc": {
@@ -527,7 +554,7 @@ $ curl -X POST \
       "write": true
     }
   },
-  "created_at": "2024-08-06T06:22:45.872122596Z"
+  "created_at": "2024-09-03T12:01:26.527876684Z"
 }
 ```
 </details>
@@ -541,6 +568,9 @@ Get the service key by ID or by token
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `skid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the service key to get (skid takes precedence over token)
@@ -567,7 +597,7 @@ $ curl -X POST \
 ```json
 {
   "skid": "sk_uvw",
-  "description": "cli generated admin service key at 2024-08-06T06:22:45Z",
+  "description": "cli generated admin service key at 2024-09-03T12:01:26Z",
   "admin": true,
   "keyspaces_policies": {
     "ks_abc": {
@@ -575,7 +605,7 @@ $ curl -X POST \
       "write": true
     }
   },
-  "created_at": "2024-08-06T06:22:45.87212483Z"
+  "created_at": "2024-09-03T12:01:26.527878658Z"
 }
 ```
 </details>
@@ -589,6 +619,9 @@ List all service keys
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `list` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">object</span> - The list options
@@ -627,7 +660,7 @@ $ curl -X POST \
   "service_keys": [
     {
       "skid": "sk_uvw",
-      "description": "cli generated admin service key at 2024-08-06T06:22:45Z",
+      "description": "cli generated admin service key at 2024-09-03T12:01:26Z",
       "admin": true,
       "keyspaces_policies": {
         "ks_abc": {
@@ -635,7 +668,7 @@ $ curl -X POST \
           "write": true
         }
       },
-      "created_at": "2024-08-06T06:22:45.872126112Z"
+      "created_at": "2024-09-03T12:01:26.52787994Z"
     }
   ]
 }
@@ -651,6 +684,9 @@ Delete a service key
 * `Authorization: Bearer <token>`  - the service key token
 
 **Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
 
 
 * `skid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The id of the service key to delete (required)
@@ -686,6 +722,12 @@ Get the service key by ID or by token
 **Parameters**
 
 
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
+
+
+* `skid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - the id of the service key. Automatically generated if empty
+
+
 * `description` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - The description of the service key
 
 
@@ -712,6 +754,7 @@ $ curl -X POST \
        -H "Authorization: Bearer <token>" \
        --data '
         {
+          "skid": "",
           "description": "api generated non admin service key",
           "admin": false,
           "keyspaces_policies": {
@@ -734,8 +777,48 @@ $ curl -X POST \
       "write": false
     }
   },
-  "created_at": "2024-08-06T06:22:45.872128016Z"
+  "created_at": "2024-09-03T12:01:26.527882134Z"
 }
+```
+</details>
+
+### `POST /v1/serviceKeys.set_token`
+Set a new token for a service key
+
+**Headers**
+
+* `Content-Type: application/json` - tells the service you wish to communicate with json
+* `Authorization: Bearer <token>`  - the service key token
+
+**Parameters**
+
+
+* `payload` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">*driplimit.payload</span> - 
+
+
+* `skid` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - the id of the service key. Automatically generated if empty (required)
+
+
+* `token` <span style="border: 1px #AAA solid; padding: 2px; border-radius: 5px;">string</span> - the new service key token (required)
+
+
+
+<details>
+<summary> <b>cURL example</b> </summary>
+
+```bash
+$ curl -X POST \
+       -H "Content-Type: application/json" \
+       -H "Authorization: Bearer <token>" \
+       --data '
+        {
+          "skid": "ks_abc",
+          "token": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }' https://demo.driplim.it/v1/serviceKeys.set_token
+```
+
+```json
+null
 ```
 </details>
 
@@ -767,4 +850,5 @@ If HTTP response code is greater than or equal to 400, the api returns a json ob
 * `404` not found
 * `409` already exists
 * `419` key expired
+* `422` unprocessable entity
 * `429` rate limit exceeded
